@@ -7,7 +7,7 @@ export const siteConfig = {
   /** GitBook documentation, e.g. https://your-team.gitbook.io/preflight. Empty: Docs opens the built-in /docs. */
   gitbookUrl: '',
   /** Public GitHub repository, e.g. https://github.com/your-org/preflight. */
-  githubUrl: '',
+  githubUrl: 'https://github.com/harisssikram/PreFlight',
   /** Branch used for links into the repository (CONTRIBUTING, LICENSE). */
   githubBranch: 'main',
   /** Local proxy address used in commands and the dashboard link. */
