@@ -1,9 +1,9 @@
 import { siteConfig } from '../site.config';
 
 /**
- * Every command here comes from the Preflight README, CLI reference and the
- * proxy's API documentation (docs/content/docs/proxy.mdx, mcp.mdx). Keep them
- * in step with the CLI when it changes.
+ * Every command here comes from the Preflight GitBook (Quickstart, Installation,
+ * Proxy Server, MCP Tools), the repository README and the CLI's own help. Keep
+ * them in step with those when they change.
  */
 
 export type Platform = 'unix' | 'windows';
@@ -113,8 +113,8 @@ export function commandSteps(repositoryUrl: string): Step[] {
           label: 'Anthropic messages through the proxy',
           lang: 'shell',
           code: {
-            unix: `curl ${proxy}/v1/messages \\\n  -H "x-api-key: $ANTHROPIC_API_KEY" \\\n  -H "anthropic-version: 2023-06-01" \\\n  -H "Content-Type: application/json" \\\n  -d '{"model":"claude-sonnet-5-5","max_tokens":256,"messages":[{"role":"user","content":"Hello"}]}'`,
-            windows: `'{"model":"claude-sonnet-5-5","max_tokens":256,"messages":[{"role":"user","content":"Hello"}]}' |\n  curl.exe ${proxy}/v1/messages -H "x-api-key: $env:ANTHROPIC_API_KEY" -H "anthropic-version: 2023-06-01" -H "Content-Type: application/json" --data-binary '@-'`,
+            unix: `curl ${proxy}/v1/messages \\\n  -H "x-api-key: $ANTHROPIC_API_KEY" \\\n  -H "anthropic-version: 2023-06-01" \\\n  -H "Content-Type: application/json" \\\n  -d '{"model":"claude-sonnet-4-6","max_tokens":256,"messages":[{"role":"user","content":"Hello"}]}'`,
+            windows: `'{"model":"claude-sonnet-4-6","max_tokens":256,"messages":[{"role":"user","content":"Hello"}]}' |\n  curl.exe ${proxy}/v1/messages -H "x-api-key: $env:ANTHROPIC_API_KEY" -H "anthropic-version: 2023-06-01" -H "Content-Type: application/json" --data-binary '@-'`,
           },
         },
       ],
@@ -146,12 +146,9 @@ export function commandSteps(repositoryUrl: string): Step[] {
       snippets: [
         { label: 'Start the proxy and launch Codex', lang: 'shell', code: 'preflight wrap codex\npreflight wrap codex -- "fix the bug"' },
         {
-          label: 'Or route Codex through a running proxy',
+          label: "Or write the proxy routing to Codex's own config",
           lang: 'shell',
-          code: {
-            unix: `OPENAI_BASE_URL=${proxy}/v1 codex`,
-            windows: `$env:OPENAI_BASE_URL = "${proxy}/v1"; codex`,
-          },
+          code: "preflight init codex     # this project's .codex/config.toml (trusted projects)\npreflight init -g codex  # ~/.codex/config.toml, for every project",
         },
         {
           label: 'Find the absolute path to preflight',
@@ -201,8 +198,12 @@ export function commandSteps(repositoryUrl: string): Step[] {
   ];
 }
 
-/** Agents `preflight wrap` supports, from the README. */
+/**
+ * Agents `preflight wrap` supports, from the README's agent table and the
+ * GitBook. `copilot` is the Copilot CLI; `vscode` is Copilot inside VS Code.
+ */
 export const wrapTargets = [
   'claude', 'codex', 'cursor', 'copilot', 'aider', 'opencode', 'cline', 'continue',
   'goose', 'openhands', 'openclaw', 'grok', 'vibe', 'omp', 'droid', 'zcode',
+  'kimi', 'grok-build', 'vscode', 'vscode-claude', 'antigravity',
 ];

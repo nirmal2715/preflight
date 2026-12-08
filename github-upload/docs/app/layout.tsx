@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     template: '%s | Preflight',
   },
   description:
-    'Compress everything your AI agent reads — tool outputs, logs, files, RAG chunks. Same answers, fraction of the tokens. Library, proxy, MCP server. Local-first. Apache 2.0.',
+    'Compress everything your AI agent reads — tool outputs, logs, files, RAG chunks. Same answers, fewer tokens. Library, proxy, MCP server. Local-first. Apache 2.0.',
   metadataBase: new URL(siteUrl),
   alternates: {
     canonical: '/',
@@ -19,14 +19,14 @@ export const metadata: Metadata = {
     siteName: 'Preflight',
     title: 'Preflight — Context Optimization Layer for AI Agents',
     description:
-      'Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 60–95% fewer tokens, same answers.',
+      'Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. Same answers, fewer tokens.',
     url: '/',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Preflight — Context Optimization Layer for AI Agents',
     description:
-      'Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 60–95% fewer tokens, same answers.',
+      'Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. Same answers, fewer tokens.',
   },
 };
 

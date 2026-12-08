@@ -150,7 +150,7 @@ export function CommandsView() {
               <span className={styles.stepIndex}>{String(steps.length + 1).padStart(2, '0')}</span>
               <div>
                 <h2 id="agents-title">Other coding agents</h2>
-                <p>Pick an agent to get its wrap command. Each one starts the proxy and launches the agent through it; unwrap reverses durable changes.</p>
+                <p>Pick an agent to get its wrap command. Each one starts the local proxy, then launches the agent through it or writes or prints the settings that point the agent at it; unwrap reverses the wrapping.</p>
               </div>
             </div>
             <div className={styles.chipsRow} role="radiogroup" aria-label="Agent" data-reveal>
