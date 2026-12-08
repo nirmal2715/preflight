@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+
+/* Preflight theme. Core: ivory #F8F5EE, brick #9B422E, ink #2E261F. */
+html {
+  scrollbar-gutter: stable;
+  background: #f8f5ee;
+  color: #2e261f;
+}
+
+::selection {
+  background: #9b422e;
+  color: #fffdfa;
+}
