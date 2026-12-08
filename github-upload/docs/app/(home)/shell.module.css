@@ -199,8 +199,9 @@
 }
 
 .brandMark {
-  width: 1.22em;
-  height: 1.05em;
+  flex: none;
+  width: 1.34em;
+  height: 1.34em;
   color: var(--brick);
   transition: color .5s var(--ease), transform .6s var(--ease-out);
 }
