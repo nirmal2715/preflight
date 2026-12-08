@@ -309,7 +309,7 @@ export function Marquee() {
     <div className={styles.marquee} data-marquee-band aria-hidden="true">
       <div className={styles.marqueeRow} data-marquee="1">
         <div className={styles.marqueeTrack}>
-          {words.map((word, index) => <span key={index}>{word}<BrandMark className={styles.marqueeMark} /></span>)}
+          {words.map((word, index) => <span key={index}>{word}<BrandMark className={styles.marqueeMark} variant="glyph" /></span>)}
         </div>
       </div>
       <div className={`${styles.marqueeRow} ${styles.marqueeRowAlt}`} data-marquee="-1">
