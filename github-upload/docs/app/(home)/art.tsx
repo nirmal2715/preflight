@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { useId, type CSSProperties } from 'react';
 import type { RuleType } from './content';
 import styles from './landing.module.css';
 
@@ -6,12 +6,54 @@ import styles from './landing.module.css';
 /* Brand mark                                                               */
 /* ------------------------------------------------------------------------ */
 
+/** The paper plane that flies through the departure scene. */
 export const planePath = 'M1 20.5 38.8 1 25.4 14.2 9.2 22.9zM11.2 24.5l14.4-7.2-10.5 12.2z';
 
-export function BrandMark({ className }: { className?: string }) {
+/*
+ * The Preflight P: a swept top bar that wraps into the bowl, a shorter speed bar
+ * under it, and a stem that dives down to the left. Drawn in a 532 x 471 box
+ * (viewBox 355 99 532 471).
+ */
+export const logoBar = 'M359 104C365 141 386 171 422 178H719C760 180 779 213 777 246C774 300 727 367 666 388H747C829 378 884 302 883 228C882 151 830 104 762 103Z';
+export const logoBarShort = 'M428 222H648C651 242 640 269 620 287H489C461 284 437 262 425 226Z';
+export const logoStem = 'M481 347C489 332 506 322 535 318L601 313C641 306 702 292 744 289C751 293 750 300 747 304C738 326 705 360 664 375L598 386C579 398 566 440 536 481L404 566C397 568 393 565 395 561Z';
+
+/**
+ * The logo. `badge` (default) is the full mark: the P on a deep brick disc.
+ * `glyph` is the P alone in the current text colour, for small inline uses.
+ */
+export function BrandMark({ className, variant = 'badge' }: { className?: string; variant?: 'badge' | 'glyph' }) {
+  const id = `pf-logo-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
+
+  if (variant === 'glyph') {
+    return (
+      <svg className={className} width="32" height="28" viewBox="355 99 532 471" fill="currentColor" aria-hidden="true">
+        <path d={logoStem} opacity=".62" />
+        <path d={logoBar} />
+        <path d={logoBarShort} />
+      </svg>
+    );
+  }
+
   return (
-    <svg className={className} width="32" height="27" viewBox="0 0 40 32" fill="currentColor" aria-hidden="true">
-      <path d={planePath} />
+    <svg className={className} width="32" height="32" viewBox="0 0 1000 1000" aria-hidden="true">
+      <defs>
+        <radialGradient id={`${id}-disc`} cx=".62" cy=".22" r=".95">
+          <stop offset="0" stopColor="#8a2f1d" />
+          <stop offset=".55" stopColor="#5e1a10" />
+          <stop offset="1" stopColor="#43110a" />
+        </radialGradient>
+        <linearGradient id={`${id}-stem`} x1="0" y1="1" x2=".9" y2="0">
+          <stop offset="0" stopColor="#d4593b" />
+          <stop offset="1" stopColor="#8f3122" />
+        </linearGradient>
+      </defs>
+      <circle cx="500" cy="500" r="500" fill={`url(#${id}-disc)`} />
+      <g transform="translate(-229 100) scale(1.1832)">
+        <path d={logoStem} fill={`url(#${id}-stem)`} />
+        <path d={logoBar} fill="#f8f1e4" />
+        <path d={logoBarShort} fill="#f8f1e4" />
+      </g>
     </svg>
   );
 }
