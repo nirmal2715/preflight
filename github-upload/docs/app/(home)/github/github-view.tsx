@@ -60,7 +60,7 @@ export function GithubView({ stats }: { stats: RepoStats | null }) {
   const links = url ? [
     { label: 'Issues', href: `${url}/issues`, icon: CircleDot },
     { label: 'Releases', href: `${url}/releases`, icon: Tag },
-    { label: 'Contributing', href: `${url}/blob/${branch}/CONTRIBUTING.md`, icon: GitBranch },
+    { label: 'Contributing', href: `${url}/blob/${branch}/docs/CONTRIBUTING.md`, icon: GitBranch },
     { label: 'License', href: `${url}/blob/${branch}/LICENSE`, icon: Scale },
   ] : [];
 
