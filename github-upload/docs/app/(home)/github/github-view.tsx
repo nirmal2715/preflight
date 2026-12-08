@@ -1,24 +1,16 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { ArrowUpRight, BookOpen, CircleDot, GitBranch, GitFork, History, Scale, Star, Tag } from 'lucide-react';
 import { parseGithubUrl, siteConfig } from '../site.config';
+import { lastKnownStats, repoApiUrl, toRepoStats, type RepoStats } from './repo-stats';
 import { useSite } from '../shell';
 import { CodeBlock, useCopy } from '../ui';
 import { usePageMotion } from '../page-motion';
 import styles from '../pages.module.css';
 
-export type RepoStats = {
-  fullName: string;
-  description: string | null;
-  stars: number;
-  forks: number;
-  issues: number;
-  pushedAt: string | null;
-  defaultBranch: string | null;
-  topics: string[];
-};
+export type { RepoStats };
 
 const tree = [
   { path: 'preflight/', text: 'Python package: compressors, CLI, proxy, MCP server and dashboard.' },
@@ -48,12 +40,32 @@ function since(iso: string | null) {
   return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
-export function GithubView({ stats }: { stats: RepoStats | null }) {
+export function GithubView({ stats: serverStats }: { stats: RepoStats | null }) {
   const root = useRef<HTMLDivElement>(null);
   const { enhanced } = useSite();
   usePageMotion(root, enhanced);
   const url = siteConfig.githubUrl.replace(/\/$/, '');
   const repo = parseGithubUrl(url);
+  const [browserStats, setBrowserStats] = useState<RepoStats | null>(null);
+  const owner = repo?.owner;
+  const name = repo?.repo;
+
+  // If the server couldn't reach GitHub, ask from the visitor's browser instead.
+  useEffect(() => {
+    if (serverStats || !owner || !name) return;
+    let cancelled = false;
+    fetch(repoApiUrl(owner, name), { headers: { Accept: 'application/vnd.github+json' } })
+      .then(response => (response.ok ? response.json() : null))
+      .then(data => {
+        if (!cancelled && data) setBrowserStats(toRepoStats(data, `${owner}/${name}`));
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [serverStats, owner, name]);
+
+  const stats = serverStats ?? browserStats ?? (repo ? lastKnownStats(repo.owner, repo.repo) : null);
   const branch = stats?.defaultBranch ?? siteConfig.githubBranch;
   const clone = url ? `git clone ${url}.git preflight` : '';
   const { status, copy } = useCopy();
